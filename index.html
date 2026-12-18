@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+
+    <header>
+      <h1>My To-Do List</h1>
+      <button id="themeBtn" aria-label="Change theme">🌙</button>
+    </header>
+
+    <p id="greeting"></p>
+    <p id="clock"></p>
+    <p id="quote"></p>
+
+    <!-- add task form -->
+    <form id="taskForm">
+      <input type="text" id="taskInput" placeholder="Add a new task..." aria-label="Task name">
+      <select id="prioritySelect" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <input type="date" id="dateInput" aria-label="Due date">
+      <button type="submit">Add</button>
+    </form>
+    <small id="errorMsg"></small>
+
+    <!-- search and sort -->
+    <div class="tools">
+      <input type="text" id="searchInput" placeholder="Search tasks..." aria-label="Search tasks">
+      <select id="sortSelect" aria-label="Sort tasks">
+        <option value="manual">Sort: My order</option>
+        <option value="date">Sort: Date</option>
+        <option value="priority">Sort: Priority</option>
+        <option value="name">Sort: Name</option>
+      </select>
+    </div>
+
+    <!-- progress bar -->
+    <div class="progress-box">
+      <div class="progress-bar">
+        <div id="progressFill"></div>
+      </div>
+      <span id="progressText">0%</span>
+    </div>
+
+    <!-- filter buttons -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="done">Completed</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <footer>
+      <span id="counter">0 tasks left</span>
+      <button id="clearBtn" aria-label="Clear completed tasks">Clear completed</button>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
